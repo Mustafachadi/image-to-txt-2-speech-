@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>OCR & TTS Tool</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-content">
+          <h1 class="title">
+            <i class="fas fa-eye"></i>
+            OCR & TTS Tool
+          </h1>
+          <p class="subtitle">Extract text from images or convert to speech</p>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="card">
+          <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-content">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>Upload an Image</h3>
+                <p>Drag and drop your image here, or click to browse</p>
+                <p class="file-types">Supports JPEG, PNG files</p>
+              </div>
+              <input type="file" id="imageInput" accept="image/jpeg,image/png" hidden>
+            </div>
+            
+            <div class="image-preview" id="imagePreview" style="display: none;">
+              <img id="previewImg" alt="Uploaded image">
+              <button class="remove-image" id="removeImage">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-section">
+            <div class="control-group">
+              <label for="languageSelect" class="control-label">
+                <i class="fas fa-globe"></i>
+                Language
+              </label>
+              <select id="languageSelect" class="select-input">
+                <option value="eng">English</option>
+                <option value="ara">Arabic (العربية)</option>
+                <option value="fra">French (Français)</option>
+                <option value="spa">Spanish (Español)</option>
+                <option value="deu">German (Deutsch)</option>
+                <option value="ita">Italian (Italiano)</option>
+                <option value="por">Portuguese (Português)</option>
+                <option value="rus">Russian (Русский)</option>
+                <option value="chi_sim">Chinese Simplified (简体中文)</option>
+                <option value="jpn">Japanese (日本語)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">
+                <i class="fas fa-cog"></i>
+                Processing Mode
+              </label>
+              <div class="toggle-group">
+                <label class="toggle-option">
+                  <input type="radio" name="mode" value="ocr" checked>
+                  <span class="toggle-button">
+                    <i class="fas fa-text-width"></i>
+                    Extract Text (OCR)
+                  </span>
+                </label>
+                <label class="toggle-option">
+                  <input type="radio" name="mode" value="tts">
+                  <span class="toggle-button">
+                    <i class="fas fa-volume-up"></i>
+                    Text to Speech
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <button id="processButton" class="process-button" disabled>
+              <i class="fas fa-play"></i>
+              Process Image
+            </button>
+          </div>
+
+          <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="loading" id="loadingIndicator" style="display: none;">
+              <div class="spinner"></div>
+              <p>Processing your image...</p>
+            </div>
+
+            <div class="text-output" id="textOutput" style="display: none;">
+              <label for="extractedText" class="control-label">
+                <i class="fas fa-file-text"></i>
+                Extracted Text
+              </label>
+              <textarea id="extractedText" class="text-area" readonly></textarea>
+              <div class="text-actions">
+                <button id="copyText" class="action-button">
+                  <i class="fas fa-copy"></i>
+                  Copy Text
+                </button>
+                <button id="downloadText" class="action-button">
+                  <i class="fas fa-download"></i>
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <div class="audio-output" id="audioOutput" style="display: none;">
+              <div class="audio-controls">
+                <button id="playAudio" class="play-button">
+                  <i class="fas fa-play"></i>
+                  Play Audio
+                </button>
+                <button id="pauseAudio" class="pause-button" style="display: none;">
+                  <i class="fas fa-pause"></i>
+                  Pause
+                </button>
+                <div class="audio-info">
+                  <span id="audioStatus">Ready to play</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2025 OCR & TTS Tool. Built with modern web technologies.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </body>
+</html>
